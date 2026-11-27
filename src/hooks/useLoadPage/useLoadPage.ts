@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Page, emptyPage } from './spring-models';
+import { type Page, emptyPage } from './spring-models';
 
 type LoadPageOptions<T, P> = {
   pageRequest: (pageNumber: number, queryParams: P) => Promise<Page<T>>;

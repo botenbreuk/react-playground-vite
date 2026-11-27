@@ -1,4 +1,4 @@
-import { Button, ButtonProps } from '../';
+import { Button, type ButtonProps } from '../';
 
 type Props = Omit<ButtonProps, 'onClick' | 'icon'> & {
   copyValue: string;

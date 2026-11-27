@@ -1,7 +1,7 @@
-import { CSSProperties, useRef } from 'react';
-import { DropTargetMonitor, XYCoord, useDrag, useDrop } from 'react-dnd';
+import { type CSSProperties, useRef } from 'react';
+import { type DropTargetMonitor, type XYCoord, useDrag, useDrop } from 'react-dnd';
 import { Button, Col, Row } from 'reactstrap';
-import { BoxType } from './QuestionList';
+import type { BoxType } from './QuestionList';
 import { questionTypes } from './QuestionTypes';
 
 type Props = {

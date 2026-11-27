@@ -1,6 +1,6 @@
 import { Page } from '../../ui';
 import { CardPanel } from '../Cards/CardPanel';
-import { CardIcon } from '../Cards/parts/CardIcon';
+import { CardIcon } from '../Cards/_parts/CardIcon';
 
 export function SettingsPage() {
   return (

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Tooltip } from 'reactstrap';
-import { Alert, Button, ButtonProps, IconType } from '../';
-import { Modal, ModalProps } from './Modal';
+import { Alert, Button, type ButtonProps, type IconType } from '../';
+import { Modal, type ModalProps } from './Modal';
 
 export type ModalButtonProps = Omit<ModalProps, 'show'> & {
   button: (TooltipButton | NoTooltipButton) &

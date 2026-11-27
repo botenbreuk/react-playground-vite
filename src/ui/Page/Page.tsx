@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { setMenuOpen, useUserSettings } from '../../context/SettingsContext';
 import { useIsScrolled } from '../../hooks/useIsScrolled/useIsScrolled';
 import { Icon } from '../index';

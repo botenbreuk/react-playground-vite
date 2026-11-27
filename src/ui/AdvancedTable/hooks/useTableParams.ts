@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import { debounce } from 'lodash';
 import { useContext } from 'react';
 import { AdvancedTableContext } from '../AdvancedTable';
-import { SortType } from '../parts/TableHeader';
+import type { SortType } from '../parts/TableHeader';
 
 type UseTableParamsOptions = {
   param?: string;
@@ -30,6 +30,7 @@ export function useTableParams({
           newSort = 'ASC';
           break;
         case '':
+        case undefined:
           newSort = 'ASC';
           break;
       }

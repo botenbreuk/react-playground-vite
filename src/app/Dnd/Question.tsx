@@ -1,4 +1,4 @@
-import { CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { useDrag } from 'react-dnd';
 import { questionTypes } from './QuestionTypes';
 

@@ -19,14 +19,14 @@ import {
   ListsToggle,
   markdownShortcutPlugin,
   MDXEditor,
-  MDXEditorMethods,
+  type MDXEditorMethods,
   quotePlugin,
   Separator,
   tablePlugin,
   toolbarPlugin,
   UndoRedo
 } from '@mdxeditor/editor';
-import { Ref } from 'react';
+import type { Ref } from 'react';
 import { useField } from 'react-final-form';
 import { FormGroup } from 'reactstrap';
 

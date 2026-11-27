@@ -1,5 +1,5 @@
 import { Icon } from '../../../ui';
-import { IconType } from '../../../ui/Icon/icon-types';
+import type { IconType } from '../../../ui/Icon/icon-types';
 
 type Props = {
   type: IconType;

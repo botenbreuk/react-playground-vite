@@ -1,4 +1,4 @@
-import { Page as PageType } from '../../hooks/useLoadPage/spring-models';
+import type { Page as PageType } from '../../hooks/useLoadPage/spring-models';
 import { Icon, Page } from '../../ui';
 import { AdvancedTable } from '../../ui/AdvancedTable/AdvancedTable';
 import { TableColumn } from '../../ui/AdvancedTable/parts/TableColumn';

@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { ReactNode, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
   Badge,
@@ -12,11 +12,11 @@ import {
   Row
 } from 'reactstrap';
 import { Icon, Page } from '../../ui';
-import { IconType } from '../../ui/Icon/icon-types';
+import type { IconType } from '../../ui/Icon/icon-types';
 import { DescriptionList } from '../../ui/List/DescriptionList';
 import { DescriptionListItem } from '../../ui/List/DescriptionListItem';
 import { CardPanel } from './CardPanel';
-import { CardIcon } from './parts/CardIcon';
+import { CardIcon } from './_parts/CardIcon';
 import { generateList } from './utils';
 
 export type IconColor =

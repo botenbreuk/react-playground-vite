@@ -1,4 +1,5 @@
-import pluginPrettier from 'eslint-config-prettier';
+import js from '@eslint/js';
+import configPrettier from 'eslint-config-prettier';
 import pluginCheckFile from 'eslint-plugin-check-file';
 import pluginImport from 'eslint-plugin-import';
 import pluginPromise from 'eslint-plugin-promise';
@@ -8,23 +9,24 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  tseslint.configs.recommended,
+  js.configs.recommended,
+  tseslint.configs.recommendedTypeChecked,
   pluginReact.configs.flat.recommended,
   pluginReact.configs.flat['jsx-runtime'],
   pluginImport.flatConfigs.recommended,
   pluginImport.flatConfigs.typescript,
   reactHooks.configs.flat['recommended-latest'],
   pluginPromise.configs['flat/recommended'],
-  pluginPrettier,
-  globalIgnores(['./eslint.config.js', 'vite.config.ts']),
+  configPrettier,
+  globalIgnores(['build/**']),
   {
     plugins: {
       'check-file': pluginCheckFile
     },
     languageOptions: {
       parserOptions: {
-        ecmaVersion: 2024,
-        projectService: true
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname
       }
     },
     settings: {
@@ -34,56 +36,13 @@ export default defineConfig(
     },
     files: ['**/*.{js,jsx,ts,tsx}'],
     rules: {
-      'react-hooks/set-state-in-effect': ['off'],
-      // Place to specify ESLint rules. Can be used to overwrite rules specified from the extended configs
-      // e.g. "@typescript-eslint/explicit-function-return-type": "off",
-      'import/no-unresolved': ['off'],
-      'react/jsx-curly-brace-presence': ['warn', 'never'], // Removes curly braces from react properties if its not needed
-      '@typescript-eslint/no-explicit-any': 'off', // Allows any typing, mostly used for Record<string, any>
-      'no-shadow': 'off',
-      'no-unused-vars': 'off',
-      '@typescript-eslint/no-shadow': 'error',
-      '@typescript-eslint/no-unused-vars': [
-        'warn',
-        {
-          vars: 'all',
-          args: 'after-used',
-          ignoreRestSiblings: true // Allow destructuring while not consuming all variables
-        }
-      ],
-      '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: false }],
-      'react-hooks/rules-of-hooks': 'warn',
-      'react-hooks/exhaustive-deps': 'warn',
-      '@typescript-eslint/naming-convention': namingConventions(),
-      'check-file/filename-naming-convention': [
-        'error',
-        { 'src/{core,app,ui}/**/*.{jsx,tsx}': 'PASCAL_CASE' }
-      ],
-      'check-file/folder-naming-convention': [
-        'warn',
-        { 'src/app/**/*.tsx': 'PASCAL_CASE' }
-      ],
-      'prefer-template': 'warn',
+      // ── Core ESLint ─────────────────────────────────────────
       'arrow-body-style': ['warn', 'as-needed'],
+      curly: ['warn', 'all'],
+      eqeqeq: ['warn', 'smart'],
+      'no-console': ['warn', { allow: ['warn', 'error', 'time', 'timeEnd'] }],
       'no-else-return': 'warn',
       'no-nested-ternary': 'warn',
-      'object-shorthand': 'warn',
-      'no-useless-return': 'warn',
-      'no-console': ['warn', { allow: ['warn', 'error', 'time', 'timeEnd'] }],
-      eqeqeq: ['warn', 'smart'],
-      curly: ['warn', 'all'],
-      '@typescript-eslint/prefer-includes': 'warn',
-      '@typescript-eslint/prefer-optional-chain': 'warn',
-      '@typescript-eslint/prefer-string-starts-ends-with': 'warn',
-      '@typescript-eslint/no-unnecessary-type-assertion': 'warn',
-      '@typescript-eslint/no-floating-promises': 'warn',
-      '@typescript-eslint/consistent-type-definitions': ['warn', 'type'],
-      'import/no-default-export': 'warn',
-      'import/no-duplicates': 'warn',
-      'react/self-closing-comp': 'warn',
-      'react/jsx-boolean-value': ['warn', 'never'],
-      'react/jsx-fragments': ['warn', 'syntax'],
-      'react/jsx-no-useless-fragment': 'warn',
       'no-restricted-syntax': [
         'warn',
         {
@@ -96,8 +55,84 @@ export default defineConfig(
           selector: 'ReturnStatement > ConditionalExpression:has(JSXElement)',
           message: 'Use an early return instead of a conditional return with JSX.'
         }
+      ],
+      'no-useless-return': 'warn',
+      'object-shorthand': 'warn',
+      'prefer-template': 'warn',
+
+      // ── TypeScript (replacing core rules) ───────────────────
+      'no-shadow': 'off',
+      '@typescript-eslint/no-shadow': 'error',
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        {
+          ignoreRestSiblings: true, // allow destructuring without using every variable
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_'
+        }
+      ],
+
+      // ── TypeScript ──────────────────────────────────────────
+      '@typescript-eslint/consistent-type-definitions': ['warn', 'type'],
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        { prefer: 'type-imports', fixStyle: 'inline-type-imports' }
+      ],
+      '@typescript-eslint/naming-convention': namingConventions(),
+      '@typescript-eslint/no-explicit-any': 'off', // mostly used for Record<string, any>
+      '@typescript-eslint/no-floating-promises': 'warn',
+      '@typescript-eslint/no-import-type-side-effects': 'error',
+      '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: false }],
+      '@typescript-eslint/no-unnecessary-type-assertion': 'warn',
+      '@typescript-eslint/prefer-includes': 'warn',
+      '@typescript-eslint/prefer-optional-chain': 'warn',
+      '@typescript-eslint/prefer-string-starts-ends-with': 'warn',
+      '@typescript-eslint/switch-exhaustiveness-check': 'warn',
+
+      // ── TypeScript: `any` is allowed, so skip the unsafe-* checks ──
+      '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+      '@typescript-eslint/no-unsafe-return': 'off',
+
+      // ── React ───────────────────────────────────────────────
+      'react/jsx-boolean-value': ['warn', 'never'],
+      'react/jsx-curly-brace-presence': ['warn', 'never'], // removes unneeded {} in props
+      'react/jsx-fragments': ['warn', 'syntax'],
+      'react/jsx-no-useless-fragment': 'warn',
+      'react/prop-types': 'off', // pluginReact.configs.flat.recommended enables it, but TypeScript already cover type props
+      'react/self-closing-comp': 'warn',
+
+      // ── React Hooks ─────────────────────────────────────────
+      'react-hooks/exhaustive-deps': 'warn',
+      'react-hooks/set-state-in-effect': 'off',
+
+      // ── Import ──────────────────────────────────────────────
+      'import/no-default-export': 'warn',
+      'import/no-unresolved': 'off', // TypeScript resolves imports
+      'import/named': 'off', // TypeScript already covers this
+      'import/namespace': 'off', // TypeScript already covers this
+      'import/default': 'off', // TypeScript already covers this
+      'import/no-named-as-default-member': 'off', // TypeScript already covers this
+
+      // ── File naming ─────────────────────────────────────────
+      'check-file/filename-naming-convention': [
+        'error',
+        { 'src/{core,app,ui}/**/*.{jsx,tsx}': 'PASCAL_CASE' }
+      ],
+      'check-file/folder-naming-convention': [
+        'warn',
+        { 'src/app/**/': '@(_parts|+([A-Z])*([a-zA-Z0-9]))' }
       ]
     }
+  },
+  {
+    files: ['*.config.{js,ts}'],
+    extends: [tseslint.configs.disableTypeChecked],
+    rules: { 'import/no-default-export': 'off' }
   },
   {
     files: ['**/*.d.ts'],

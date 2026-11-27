@@ -9,7 +9,8 @@ const pokemon = [
 ];
 
 // middleware that is specific to this router
-router.use((_, _, next) => {
+router.use((_req, _res, next) => {
+  // eslint-disable-next-line no-console
   console.log('Time: ', Date.now());
   next();
 });

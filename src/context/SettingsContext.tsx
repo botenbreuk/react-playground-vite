@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useContext, useReducer } from 'react';
+import { createContext, type ReactNode, useContext, useReducer } from 'react';
 
 type Action = { type: string; payload: any };
 type Dispatch = (action: Action) => void;

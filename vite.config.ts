@@ -19,7 +19,6 @@ export default defineConfig(() => ({
         watchPath: './src'
       },
       eslint: {
-        useFlatConfig: true,
         lintCommand: 'eslint src --ext js,jsx,ts,tsx --max-warnings=0',
         watchPath: './src'
       },

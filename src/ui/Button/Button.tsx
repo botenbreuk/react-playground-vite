@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
-import { ButtonHTMLAttributes, ElementType, Ref } from 'react';
+import type { ButtonHTMLAttributes, ElementType, Ref } from 'react';
 import { Button as BButton } from 'reactstrap';
-import { Icon, IconType, Spinner } from '../';
+import { Icon, type IconType, Spinner } from '../';
 
 type CSSModule = {
   [className: string]: string;

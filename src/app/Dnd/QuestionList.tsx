@@ -1,4 +1,4 @@
-import { CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { useDrop } from 'react-dnd';
 import { QuestionBox } from './QuestionBox';
 import { questionTypes } from './QuestionTypes';

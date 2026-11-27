@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useScrollToRef } from '../../hooks/useScrollToRef/useScrollToRef';
 
 type Props = {

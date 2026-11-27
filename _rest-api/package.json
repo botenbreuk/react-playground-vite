@@ -3,14 +3,15 @@
   "version": "1.0.0",
   "description": "REST server",
   "type": "module",
-  "author": "botenbreuk@gmail.com",
   "license": "ISC",
   "dependencies": {
     "express": "5.3.0",
-    "nodemon": "3.1.14",
     "mime-types": "3.0.2"
   },
+  "devDependencies": {
+    "tsx": "4.23.15"
+  },
   "scripts": {
-    "start": "npm i && nodemon ./server/server.js"
+    "start": "tsx watch ./server/server.ts"
   }
 }

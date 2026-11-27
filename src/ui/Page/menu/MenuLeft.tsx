@@ -4,7 +4,7 @@ import { Badge, Nav, NavItem, NavLink } from 'reactstrap';
 import { toContact } from '../../../app/Contact/ContactPage';
 import { FINAL_FORM_PAGE_URL } from '../../../app/FinalForm/FinalFormPage';
 import { FINAL_FORM_TOTP_FIELD_PAGE_URL } from '../../../app/FinalForm/TotpInput/TotpInputPage';
-import { IconType } from '../../Icon/icon-types';
+import type { IconType } from '../../Icon/icon-types';
 import { Icon } from '../../index';
 
 type MenuLink = {

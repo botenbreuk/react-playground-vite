@@ -1,12 +1,12 @@
 import { Form, useField } from 'react-final-form';
 import { useParams } from 'react-router';
 import { Button } from 'reactstrap';
-import { FieldMetaState, FieldProps } from '../../types/final-form-types';
+import type { FieldMetaState, FieldProps } from '../../types/final-form-types';
 import { Page, Spinner } from '../../ui';
 import { Prompt } from '../../ui/Prompt/Prompt';
 import { CardPanel } from '../Cards/CardPanel';
-import { CardIcon } from '../Cards/parts/CardIcon';
-import { FormData, validate } from './zod';
+import { CardIcon } from '../Cards/_parts/CardIcon';
+import { type FormData, validate } from './zod';
 
 export function FinalFormPage() {
   const params = useParams();

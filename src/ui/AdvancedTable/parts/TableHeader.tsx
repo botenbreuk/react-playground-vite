@@ -1,12 +1,12 @@
 import { clsx } from 'clsx';
 import { isEmpty } from 'lodash';
-import moment, { Moment } from 'moment';
-import { ChangeEvent, ReactNode, useState } from 'react';
+import moment, { type Moment } from 'moment';
+import { type ChangeEvent, type ReactNode, useState } from 'react';
 import DateTime from 'react-datetime';
 import { Input } from 'reactstrap';
 import { Icon } from '../../';
 import { useTableParams } from '../hooks/useTableParams';
-import { DatePickerTypes, HeaderTypeProps, SortFilterProps } from './header-types';
+import type { DatePickerTypes, HeaderTypeProps, SortFilterProps } from './header-types';
 
 type Props = {
   className?: string;

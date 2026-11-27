@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { ReactNode, useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   Card,
   CardBody,
@@ -13,12 +13,12 @@ import {
   TabContent
 } from 'reactstrap';
 import { Icon, Page } from '../../ui';
-import { IconType } from '../../ui/Icon/icon-types';
+import type { IconType } from '../../ui/Icon/icon-types';
 import { DescriptionList } from '../../ui/List/DescriptionList';
 import { DescriptionListItem } from '../../ui/List/DescriptionListItem';
 import { CardPanel } from './CardPanel';
-import { CardButton } from './parts/CardButton';
-import { CardIcon } from './parts/CardIcon';
+import { CardButton } from './_parts/CardButton';
+import { CardIcon } from './_parts/CardIcon';
 
 export function CardBigPage() {
   return (

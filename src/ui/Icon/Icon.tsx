@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { IconType } from './';
+import type { IconType } from './';
 
 type Props = {
   id?: string;

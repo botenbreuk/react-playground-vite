@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import arrayMutators from 'final-form-arrays';
-import { ReactNode } from 'react';
-import { Form, FormRenderProps } from 'react-final-form';
+import type { ReactNode } from 'react';
+import { Form, type FormRenderProps } from 'react-final-form';
 import {
   Modal as BModal,
   InputGroup,
@@ -11,7 +11,7 @@ import {
   ModalHeader
 } from 'reactstrap';
 import { Button, Icon } from '../';
-import { ModalProps } from './Modal';
+import type { ModalProps } from './Modal';
 import './modal.scss';
 
 type FinalFormRenderProps<T> = FormRenderProps<T>;

@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 type Props = {
   children: ReactNode | ReactNode[];

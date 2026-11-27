@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import {
   Modal as BModal,
   InputGroup,
@@ -17,7 +17,7 @@ export type ModalProps = {
   footer?: ReactNode;
   width?: 100 | 90 | 80 | 70 | 60 | 50 | 40 | 30;
   primary: {
-    onClick: () => any | Promise<any>;
+    onClick: () => void | Promise<void>;
     label?: string;
   };
   cancel?: { onClick: () => void };
@@ -42,7 +42,9 @@ export function Modal(props: ModalProps) {
   async function onPrimaryClick() {
     try {
       await primary.onClick();
-    } catch {}
+    } catch {
+      console.error('Modal submit failure');
+    }
   }
 
   return (

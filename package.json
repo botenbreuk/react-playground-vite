@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "version": "0.0.1",
+  "workspaces": [
+    "_rest-api",
+    "_json-server"
+  ],
   "dependencies": {
     "@42.nl/react-url": "3.3.2",
     "@date-fns/utc": "2.1.1",
@@ -15,7 +19,6 @@
     "classnames": "2.5.1",
     "clsx": "2.1.1",
     "date-fns": "4.4.0",
-    "effect": "4.1.2",
     "final-form": "5.0.1",
     "final-form-arrays": "4.0.1",
     "immutability-helper": "3.1.1",
@@ -62,7 +65,7 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1",
     "vite": "8.3.6",
-    "vite-plugin-checker": "0.14.5"
+    "vite-plugin-checker": "1.0.0"
   },
   "scripts": {
     "better-audit": "node node_modules/better-npm-audit audit --production",

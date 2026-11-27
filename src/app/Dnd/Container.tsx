@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Question } from './Question';
-import { BoxType, QuestionList } from './QuestionList';
+import { type BoxType, QuestionList } from './QuestionList';
 import { questionTypes } from './QuestionTypes';
 
 export function Container() {

@@ -12,6 +12,11 @@ export type ContainerState = {
   cards: any[];
 };
 
+type CardType = {
+  id: number;
+  text: string;
+};
+
 const ITEMS = [
   {
     id: 1,
@@ -41,7 +46,7 @@ const ITEMS = [
     id: 7,
     text: 'PROFIT'
   }
-];
+] satisfies CardType[];
 
 export function Container() {
   const [cards, setCards] = useState(ITEMS);

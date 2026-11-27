@@ -1,12 +1,12 @@
-import { FieldState, FieldValidator, setIn } from 'final-form';
+import { type FieldState, type FieldValidator, setIn } from 'final-form';
 import * as z from 'zod';
 
-export function simpleMemoize<FieldValue>(
+export function simpleMemoize<FieldValue, ReturnType = unknown>(
   fn: (
     value: FieldValue,
     allValues: Record<string, any>,
     meta?: FieldState<FieldValue>
-  ) => any | Promise<any>
+  ) => ReturnType | Promise<ReturnType>
 ) {
   let lastValue: FieldValue;
   let lastResult: any;
@@ -64,7 +64,7 @@ export async function zodValidate<S extends z.ZodSchema, V>(schema: S, value?: V
     return true;
   } catch (e) {
     const t = e as z.ZodError;
-    return t.issues[0].message;
+    return t.issues[0]?.message;
   }
 }
 
@@ -74,7 +74,7 @@ export function validateSchema<T>(schema: z.Schema) {
   return (values: T) => validateFormValues(values, schema);
 }
 
-async function validateFormValues<T>(values: T, schema: z.ZodSchema) {
+function validateFormValues<T>(values: T, schema: z.ZodSchema) {
   try {
     schema.parse(values);
     return undefined;

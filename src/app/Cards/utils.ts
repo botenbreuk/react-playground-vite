@@ -1,5 +1,5 @@
-import { IconType } from '../../ui/Icon/icon-types';
-import { CardObj, IconColor } from './CardsPage';
+import type { IconType } from '../../ui/Icon/icon-types';
+import type { CardObj, IconColor } from './CardsPage';
 
 const titles: string[] = [
   'Fancy title',

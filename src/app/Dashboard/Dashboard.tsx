@@ -6,6 +6,7 @@ import { Page } from '../../ui';
 import { LineText } from '../../ui/LineText/LineText';
 import { Logo } from '../../ui/Logo/Logo';
 import { ModalButton } from '../../ui/Modal';
+import { get } from '../../utils/axios';
 
 export function Dashboard() {
   const [status, setStatus] = useState(false);
@@ -13,13 +14,9 @@ export function Dashboard() {
 
   useEffect(() => {
     void (async () => {
-      const [response, actuator] = await Promise.all([
-        fetch('/api/status'),
-        fetch('/api/actuator/info')
-      ]);
       const [{ status: responseStatus }, { version: apiVersion }] = await Promise.all([
-        response.json(),
-        actuator.json()
+        get<{ status: string }>('/status'),
+        get<{ version: string }>('/actuator/info')
       ]);
 
       setStatus(!!responseStatus);

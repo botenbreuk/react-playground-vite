@@ -1,13 +1,13 @@
 import { useQueryParams } from '@42.nl/react-url';
-import { QueryObserverSuccessResult, useQuery } from '@tanstack/react-query';
-import { ReactNode, createContext, useEffect, useState } from 'react';
+import { type QueryObserverSuccessResult, useQuery } from '@tanstack/react-query';
+import { type ReactNode, createContext, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { Table } from 'reactstrap';
 import { Spinner } from '../';
-import { Page } from '../../hooks/useLoadPage/spring-models';
+import type { Page } from '../../hooks/useLoadPage/spring-models';
 import { Pagination } from '../Pagination/Pagination';
 import './_table.scss';
-import { SortType } from './parts/TableHeader';
+import type { SortType } from './parts/TableHeader';
 
 type Props<T, QP extends Record<string, any>> = {
   loadData: (queryParams: QP) => Promise<Page<T>>;
@@ -35,7 +35,7 @@ function getSort(queryParams?: Record<string, any>): any {
 
   if (sortParam) {
     const strArr = sortParam.split(',');
-    return { param: strArr[0], direction: strArr[1].toLocaleUpperCase() as SortType };
+    return { param: strArr[0], direction: strArr[1]?.toLocaleUpperCase() as SortType };
   }
 
   return {};

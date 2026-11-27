@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from 'react';
+import { type ChangeEvent, useState } from 'react';
 import { useDropzone } from './useDropzone';
 
 export function FileUpload() {

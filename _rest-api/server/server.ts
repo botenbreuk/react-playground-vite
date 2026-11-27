@@ -1,10 +1,10 @@
 import express from 'express';
-import { actuatorRoute } from '../routes/actuator.js';
-import { pokemonRoute } from '../routes/pokemon.js';
-import { userRoute } from '../routes/users.js';
+import { actuatorRoute } from '../routes/actuator';
+import { pokemonRoute } from '../routes/pokemon';
+import { userRoute } from '../routes/users';
 
 const app = express();
-var router = express.Router();
+const router = express.Router();
 
 router.use('/pokemon', pokemonRoute);
 router.use('/actuator', actuatorRoute);
@@ -17,10 +17,11 @@ app.use(express.urlencoded({ extended: false }));
 const port = 8080;
 
 app.listen(port, () => {
+  // eslint-disable-next-line no-console
   console.log(`Server url: http://localhost:${port}/api`);
 });
 
-app.get('/api/status', (request, response) => {
+app.get('/api/status', (_, response) => {
   const status = {
     status: 'Running api'
   };

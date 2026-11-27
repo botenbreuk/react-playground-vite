@@ -1,10 +1,10 @@
 import { clsx } from 'clsx';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Card, CardBody, CardFooter, CardHeader, CardTitle, Progress } from 'reactstrap';
-import { IconType } from '../../ui/Icon/icon-types';
+import type { IconType } from '../../ui/Icon/icon-types';
 import { ScrollTo } from '../../ui/ScrollTo/ScrollTo';
-import { CardButton } from './parts/CardButton';
-import { CardIcon } from './parts/CardIcon';
+import { CardButton } from './_parts/CardButton';
+import { CardIcon } from './_parts/CardIcon';
 
 type IconBg =
   | 'bg-primary'

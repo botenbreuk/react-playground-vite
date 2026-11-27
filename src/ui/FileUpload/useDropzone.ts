@@ -1,4 +1,10 @@
-import { DragEvent, DragEventHandler, MouseEventHandler, useRef, useState } from 'react';
+import {
+  type DragEvent,
+  type DragEventHandler,
+  type MouseEventHandler,
+  useRef,
+  useState
+} from 'react';
 
 type RootProps<T = HTMLDivElement> = {
   onClick: MouseEventHandler<T>;

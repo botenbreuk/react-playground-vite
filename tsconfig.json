@@ -1,36 +1,26 @@
 {
   "compilerOptions": {
-    "target": "es6",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
+    "target": "es2025",
+    "lib": ["ES2022", "dom", "dom.iterable"],
     "module": "esnext",
     "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+
+    "noEmit": true,
     "resolveJsonModule": true,
-    "isolatedModules": true,
+    "esModuleInterop": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+
+    "strict": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "noEmit": true,
-    "jsx": "react-jsx",
-    "typeRoots": ["node_modules/@types", "src/types"]
+    // "noUncheckedIndexedAccess": true, // Fix later
+    "noImplicitOverride": true,
+    "moduleDetection": "force", // every file is a module, so no accidental global scripts
+    "noUncheckedSideEffectImports": true, // checks that `import './styles.css'` actually resolves
+    "erasableSyntaxOnly": true // forbids enum, namespace and parameter properties (TS 5.8+)
   },
-  "include": [
-    "src",
-    "eslint.config.js",
-    "vite.config.ts",
-    "stylelint.config.ts",
-    "ci",
-    "_rest-api"
-  ],
-  "exclude": ["node_modules", "scripts"],
-  "watchOptions": {
-    "watchFile": "useFsEvents",
-    "watchDirectory": "useFsEvents",
-    "fallbackPolling": "dynamicPriority",
-    "excludeDirectories": ["**/node_modules", "build"]
-  }
+  "include": ["src", "vite.config.ts", "stylelint.config.ts", "ci", "_rest-api"]
 }

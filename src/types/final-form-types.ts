@@ -1,5 +1,5 @@
-import { FieldValidator } from 'final-form';
-import {
+import type { FieldValidator } from 'final-form';
+import type {
   UseFieldConfig as FFUseFieldConfig,
   FieldInputProps,
   FieldRenderProps

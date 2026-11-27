@@ -1,7 +1,7 @@
-import { MutableRefObject, useEffect, useState } from 'react';
+import { type RefObject, useEffect, useState } from 'react';
 
 type Options = {
-  scrollTo: MutableRefObject<any>;
+  scrollTo: RefObject<any>;
   element?: Element;
   margin?: number;
 };
