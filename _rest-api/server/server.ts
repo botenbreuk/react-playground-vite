@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import express from 'express';
 import { actuatorRoute } from '../routes/actuator';
 import { pokemonRoute } from '../routes/pokemon';
@@ -16,8 +17,7 @@ app.use(express.urlencoded({ extended: false }));
 
 const port = 8080;
 
-app.listen(port, () => {
-  // eslint-disable-next-line no-console
+const server = app.listen(port, () => {
   console.log(`Server url: http://localhost:${port}/api`);
 });
 
@@ -28,3 +28,13 @@ app.get('/api/status', (_, response) => {
 
   response.send(status);
 });
+
+function shutdown(signal: string) {
+  console.log(`${signal} received, shutting down`);
+  server.close(() => process.exit(0));
+
+  setTimeout(() => process.exit(1), 3000).unref(); // safety net if something hangs
+}
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
