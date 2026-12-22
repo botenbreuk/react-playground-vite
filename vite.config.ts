@@ -15,7 +15,7 @@ export default defineConfig(() => ({
     checker({
       typescript: true,
       stylelint: {
-        lintCommand: 'stylelint \"src/**/*.scss\"',
+        lintCommand: 'stylelint "src/**/*.scss"',
         watchPath: './src'
       },
       eslint: {
